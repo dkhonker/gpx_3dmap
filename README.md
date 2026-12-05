@@ -33,20 +33,17 @@ npx serve .
 
 ## 部署到 GitHub Pages
 
-**方式 A：分支直出（最简单）**
-
 1. 新建仓库，把本目录所有文件推到 `main`
 2. 仓库 **Settings → Pages → Build and deployment**
    - Source 选 `Deploy from a branch`
    - Branch 选 `main`，目录选 `/ (root)`
-3. 等 1 分钟，访问 `https://<你的用户名>.github.io/<仓库名>/`
-
-**方式 B：GitHub Actions（已内置）**
-
-仓库里已经带了 `.github/workflows/pages.yml`，推上去后到
-**Settings → Pages → Source** 选 `GitHub Actions` 即可，之后每次 push 自动发布。
+3. 等 1 分钟左右，访问 `https://<你的用户名>.github.io/<仓库名>/`
 
 > 项目里包含 `.nojekyll`，避免 Jekyll 处理 `assets/` 下划线开头的文件。
+>
+> 想改用 **GitHub Actions** 发布的话：把 Source 切成 `GitHub Actions`，
+> 再添加官方模板 `actions/upload-pages-artifact` + `actions/deploy-pages` 的工作流即可
+> （两者不能混用：Source 选了分支，Actions 工作流就会部署失败）。
 
 ## 目录结构
 
