@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GPX 3D 轨迹地图 · 拖入 GPX 即生成</title>
+<meta name="description" content="把 GPX 轨迹拖进浏览器，生成可交互的 3D 地形轨迹地图。纯前端运行，文件不上传服务器。">
+<meta name="theme-color" content="#0b0e13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e13'/%3E%3Cpath d='M6 24 L13 12 L19 19 L26 8' stroke='%2300E5FF' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
+              background:#0b0e13;color:#e9eef5;font:16px/1.7 'Microsoft YaHei',sans-serif;text-align:center;padding:30px">
+    <div>这个页面需要 JavaScript<br><span style="color:#98a3b0;font-size:14px">请在浏览器设置里启用后刷新</span></div>
+  </div>
+</noscript>
+
+<div id="map"></div>
+
+<header id="head" class="panel">
+  <h1>GPX 3D 轨迹地图</h1>
+  <p class="sub" id="stats">拖入 GPX 文件开始 · 数据只在本机解析</p>
+</header>
+
+<section id="list" class="panel">
+  <div class="hd">
+    <span id="listTitle">轨迹</span>
+    <span class="acts">
+      <button id="btnAll" title="全部显示">全显</button>
+      <button id="btnNone" title="全部隐藏">全隐</button>
+      <button id="btnClear" title="清空所有轨迹">清空</button>
+    </span>
+  </div>
+  <div id="items"></div>
+  <div id="prof">
+    <div class="t"><span>海拔剖面</span><span id="profInfo"></span></div>
+    <canvas id="profCv" width="620" height="132"></canvas>
+  </div>
+</section>
+
+<div id="ctrl" class="panel">
+  <div id="btns">
+    <button id="b3d" class="on">3D</button>
+    <button id="bTerr" class="on">地形</button>
+    <button id="bSat" class="on">卫星</button>
+    <button id="bSpin">旋转</button>
+    <button id="bFit">复位</button>
+    <button id="bShot">截图</button>
+    <button id="bGeo">导出</button>
+    <button id="bAdd">＋文件</button>
+  </div>
+  <div class="row"><label>倾角</label><input id="sPitch" type="range" min="0" max="85" step="1" value="60"><output id="oPitch">60°</output></div>
+  <div class="row"><label>方位</label><input id="sBear" type="range" min="-180" max="180" step="1" value="-20"><output id="oBear">-20°</output></div>
+  <div class="row"><label>夸张</label><input id="sExag" type="range" min="0.5" max="3" step="0.1" value="1.4"><output id="oExag">1.4×</output></div>
+  <div class="row">
+    <label>配色</label>
+    <select id="selPal">
+      <option value="bright">霓虹（深色底图）</option>
+      <option value="pastel">柔和（浅色底图）</option>
+      <option value="earth">大地色</option>
+    </select>
+    <label style="width:auto;margin-left:6px">时间</label>
+    <select id="selTz">
+      <option value="local">按字面本地时间</option>
+      <option value="utc">按 UTC 换算</option>
+    </select>
+  </div>
+</div>
+
+<div id="hud" class="panel">--</div>
+
+<div id="empty" class="panel">
+  <h2>把 GPX 拖进来</h2>
+  <p>支持一次拖入多个文件，自动叠在同一张 3D 地形图上。<br>
+     也可以点下面的按钮选择文件。</p>
+  <div class="btns">
+    <button class="big" id="btnPick">选择 GPX 文件</button>
+    <button class="big" id="btnDemo" style="background:transparent;color:#e9eef5;border-color:rgba(255,255,255,.25)">看示例</button>
+  </div>
+  <div class="hint">文件不会上传到任何服务器，全部在浏览器里解析</div>
+</div>
+
+<div id="drop"><div class="inner">
+  <h2>松手即可加载</h2>
+  <p>支持 .gpx / .xml，可多选</p>
+</div></div>
+
+<div id="err" class="panel"></div>
+<input id="file" type="file" accept=".gpx,.xml,application/gpx+xml,text/xml" multiple hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script type="module" src="./assets/app.js"></script>
+</body>
+</html>
